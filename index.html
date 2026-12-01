@@ -491,15 +491,15 @@ const KKP={
    ['Sides (3)','Egg Whites, Edamame, Charred Broccoli','Every day. Swap Broccoli for Kimchi now and then'],
    ['Toppings (2)','Super Seeds, Sliced Almonds'],
    ['Protein','Poached Chicken Breast','Rotate: Organic Tempeh, Tomato Chili'],
-   ['Add-on','Poached Egg +RM2.90','Optional, when the budget allows']],
-   foot:'RM17.80 with the egg. Bring your own container to skip the RM1.50 takeaway charge.'},
+   ['Add-on','Poached Egg +RM2.90','Optional']],
+   foot:''},
   rest:{price:'RM14.90',rows:[
    ['Base','Mix Salad','Or ½ Mix Salad + ½ Quinoa (+RM4) if you want some grain'],
    ['Sauce','Lemon Squeeze','Lighter than the oil-based sauces'],
    ['Sides (3)','Egg Whites, Edamame, Charred Broccoli','Every day. Swap Broccoli for Kimchi now and then'],
    ['Toppings (2)','Super Seeds, Sliced Almonds'],
    ['Protein','Poached Chicken Breast','Rotate: Organic Tempeh, Tomato Chili']],
-   foot:'Bring your own container to skip the RM1.50 takeaway charge.'}},
+   foot:''}},
  pk:{name:'Poké Bowl',when:'More budget days',
   gym:{price:'RM17.90',rows:[
    ['Base','Brown Rice','Or Quinoa (+RM3)'],
@@ -508,14 +508,14 @@ const KKP={
    ['Toppings (5)','Super Seeds, Sliced Almonds, Seaweed Flakes, Green Onions, Coriander'],
    ['Protein','Poached Chicken Breast','Shoyu Salmon (+RM6) once or twice a week for omega-3, or Shoyu Tuna for a change'],
    ['Add-on','Poached Egg +RM2.90','Optional']],
-   foot:'Chicken price shown. Shoyu Tuna: menu headline price RM19.90, confirm at the counter. Takeaway +RM1.50 unless you bring a container.'},
+   foot:''},
   rest:{price:'RM17.90',rows:[
    ['Base','Mix Salad','Or ½ Quinoa + ½ Greens (+RM4)'],
    ['Sauces (2)','Lime Squeeze + Herby Lime','Tick “Less”'],
    ['Sides (4)','Edamame, Japanese Cucumber, Carrots, Kimchi'],
    ['Toppings (5)','Super Seeds, Sliced Almonds, Seaweed Flakes, Green Onions, Coriander'],
    ['Protein','Poached Chicken Breast','Shoyu Salmon (+RM6) once or twice a week for omega-3, or Shoyu Tuna for a change']],
-   foot:'Chicken price shown. Shoyu Tuna: menu headline price RM19.90, confirm at the counter. Takeaway +RM1.50 unless you bring a container.'}}
+   foot:''}}
 };
 const PROT=[
  ['Clean · use these','ok',['Poached Chicken Breast · both menus','Organic Tempeh, Tomato Chili · Superfood','Shoyu Tuna · Poké','Shoyu Salmon · Poké, once or twice a week']],
@@ -528,7 +528,7 @@ const SKIP=[
  ['Toppings','Spicy Chili Crisps, Garlic Chips, Fried Shallots, Parmesan Breadcrumbs, Seasoned Croutons, Furikake'],
  ['Drink','The free juice. Have Nutrisoy Omega No Sugar Added or Nobo Almond Soy instead, 1 glass a day']];
 function bowlCard(k,m){const b=KKP[k],d=b[m];return `<article class="bcard"><div class="bhd"><div><h3>${b.name}</h3><span class="when">${b.when}</span></div><span class="price">${d.price}</span></div>
-  <dl class="rows">${d.rows.map(r=>`<div class="row"><dt>${r[0]}</dt><dd>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</dd></div>`).join('')}</dl><p class="bfoot">${d.foot}</p></article>`;}
+  <dl class="rows">${d.rows.map(r=>`<div class="row"><dt>${r[0]}</dt><dd>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</dd></div>`).join('')}</dl>${d.foot?`<p class="bfoot">${d.foot}</p>`:''}</article>`;}
 function bowlHTML(){const m=todayV?'gym':'rest';return `<div class="dayhd"><div class="dayrow"><h2>Kubis &amp; Kale</h2><span class="focus">Lean bowl orders</span></div>
   <p class="note">Listed in the menu's order so you can tick down the form. Gym days are Tue, Thu and Sat.</p>
   <div class="seg" role="group" aria-label="Day type"><button type="button" data-m="gym" aria-pressed="${m==='gym'}">Gym day</button><button type="button" data-m="rest" aria-pressed="${m==='rest'}">Rest day</button></div></div>
